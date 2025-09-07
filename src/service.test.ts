@@ -1,16 +1,17 @@
 import { campaignService } from './service';
 import { Campaign } from './types';
 
-// The describe block groups together related tests.
 describe('Campaign Service', () => {
 
-  // Clear the in-memory database to make sure tests are isolated.
-  beforeEach(() => {
+  // Clear the database to make sure tests are isolated.
+  beforeEach(() =>
+  {
     campaignService.clearDatabase();
   });
 
   // First test: create and delete a campaign
-  it('It should successfully create a new campaign and then delete it', () => {
+  it('It should successfully create a new campaign and then delete it', () =>
+  {
     
     // Create
     const campaignData = { prefix: 'SUCCESS', amount: 1000, currency: 'SEK', validFrom: '2025-09-07', validTo: '2025-12-31' };
@@ -37,7 +38,8 @@ describe('Campaign Service', () => {
   });
 
   // Second test: fail to create
-  it('It should not create a campaign with an already existing prefix', () => {
+  it('It should not create a campaign with an already existing prefix', () =>
+  {
     
     const campaignData = { prefix: 'UNIQUE', amount: 1000, currency: 'SEK', validFrom: '2025-09-07', validTo: '2025-12-31' };
     campaignService.createCampaign(campaignData);
@@ -51,7 +53,8 @@ describe('Campaign Service', () => {
   });
 
   // Third test: create batch vouchers
-  it('It should generate the correct number of vouchers for a campaign', () => {
+  it('It should generate the correct number of vouchers for a campaign', () =>
+  {
     
     const campaignData = { prefix: 'VOUCHERS', amount: 1000, currency: 'SEK', validFrom: '2025-09-07', validTo: '2025-12-31' };
     const campaign = campaignService.createCampaign(campaignData) as Campaign;

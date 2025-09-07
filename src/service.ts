@@ -23,9 +23,9 @@ export const campaignService = {
 
   createCampaign: (data: Omit<Campaign, 'id' | 'vouchers'>): Campaign | null => 
   {
-    //const campaignPrefix = data.prefix || 'DISCOUNT';    //Adds the default prefix DISCOUNT if no prefix has been entered
+    //const campaignPrefix = data.prefix || 'DISCOUNT';    //Add the default prefix DISCOUNT if no prefix has been entered
 
-    // Check if the prefix is already in use and, in case, returns null
+    // Check if the prefix is already in use and, in such a  case, return null
     const prefixExists = Array.from(campaigns.values()).some( (campaign) => campaign.prefix === data.prefix );
     if (prefixExists)
     {

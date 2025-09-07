@@ -17,8 +17,8 @@ app.get('/', (req, res) => {
 });
 
 
-app.get('/api/campaigns', (req, res) => {
-
+app.get('/api/campaigns', (req, res) => 
+{
   // Check if a prefix was provided to get a specific campaign
   const { prefix } = req.query;
   if (prefix && typeof prefix === 'string')
@@ -43,7 +43,8 @@ app.get('/api/campaigns', (req, res) => {
 });
 
 
-app.post('/api/campaigns', (req, res) => {
+app.post('/api/campaigns', (req, res) =>
+{
 
   const { validFrom, validTo, amount, currency, prefix } = req.body;
   if (!validFrom || !validTo || !amount || !currency || !prefix )
@@ -99,14 +100,14 @@ app.get('/api/campaigns/:id/vouchers', (req, res) => {
 app.post('/api/campaigns/:id/vouchers', (req, res) => {
 
   const { id } = req.params;
-  const { count } = req.body;
+  const { number } = req.body;
 
-  if (!count || typeof count !== 'number' || count <= 0)
+  if (!Number.isInteger(number) || number <= 0)
   {
-    return res.status(400).send('Invalid voucher count.\n');
+    return res.status(400).send('Invalid voucher number.\n');
   }
 
-  const updatedCampaign = campaignService.generateVouchers(id, count);
+  const updatedCampaign = campaignService.generateVouchers(id, number);
   if (updatedCampaign)
   {
     res.status(201).json(updatedCampaign);
@@ -143,7 +144,7 @@ app.get('/api/vouchers/download', (req, res) => {
 
   if (!prefix || typeof prefix !== 'string')
   {
-    return res.status(400).send('A prefix query parameter is required.');
+    return res.status(400).send('Required prefix query parameter.');
   }
 
   const campaign = campaignService.getCampaignByPrefix(prefix);
