@@ -21,7 +21,7 @@ function generateRandomCode(length: number): string {
 
 export const campaignService = {
 
-  createCampaign: (data: Omit<Campaign, 'id' | 'vouchers'>): Campaign => 
+  createCampaign: (data: Omit<Campaign, 'id' | 'vouchers'>): Campaign | null => 
   {
     //const campaignPrefix = data.prefix || 'DISCOUNT';    //Adds the default prefix DISCOUNT if no prefix has been entered
 
@@ -96,6 +96,12 @@ export const campaignService = {
       const header = 'Voucher code\n';
       const allVouchers = campaign.vouchers.map(v => v.code).join('\n');
       return header + allVouchers;
-  }
+  },
+  
+  // This function is only for testing (called in service.test.ts)
+  clearDatabase: () =>
+  {
+    campaigns.clear();
+  },
   
 };
