@@ -23,12 +23,19 @@ export const campaignService = {
 
   createCampaign: (data: Omit<Campaign, 'id' | 'vouchers'>): Campaign => 
   {
+    //const campaignPrefix = data.prefix || 'DISCOUNT';    //Adds the default prefix DISCOUNT if no prefix has been entered
+
+    // Check if the prefix is already in use and, in case, returns null
+    const prefixExists = Array.from(campaigns.values()).some( (campaign) => campaign.prefix === data.prefix );
+    if (prefixExists)
+    {
+      return null;
+    }
   
     const newCampaign: Campaign = 
     {
       id: uuidv4(),
       ...data,
-      prefix: data.prefix || 'DISCOUNT',
       vouchers: [],
     };
   
@@ -45,6 +52,11 @@ export const campaignService = {
   getCampaignById: (id: string): Campaign | undefined =>
   {
       return campaigns.get(id);
+  },
+  
+  getCampaignByPrefix: (prefix: string): Campaign | undefined =>
+  {
+    return Array.from( campaigns.values() ).find( (campaign) => campaign.prefix === prefix );
   },
 
   deleteCampaign: (id: string): boolean =>
@@ -81,10 +93,9 @@ export const campaignService = {
           return null;
       }
       
-      const header = 'code\n';
-      const rows = campaign.vouchers.map(v => v.code).join('\n');
-      return header + rows;
-      
+      const header = 'Voucher code\n';
+      const allVouchers = campaign.vouchers.map(v => v.code).join('\n');
+      return header + allVouchers;
   }
   
 };
