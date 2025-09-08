@@ -100,14 +100,14 @@ app.get('/api/campaigns/:id/vouchers', (req, res) => {
 app.post('/api/campaigns/:id/vouchers', (req, res) => {
 
   const { id } = req.params;
-  const { number } = req.body;
+  const { count } = req.body;
 
-  if (!Number.isInteger(number) || number <= 0)
+  if (!Number.isInteger(count) || count <= 0)
   {
     return res.status(400).send('Invalid voucher number.\n');
   }
 
-  const updatedCampaign = campaignService.generateVouchers(id, number);
+  const updatedCampaign = campaignService.generateVouchers(id, count);
   if (updatedCampaign)
   {
     res.status(201).json(updatedCampaign);

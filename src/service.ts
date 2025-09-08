@@ -93,7 +93,7 @@ export const campaignService = {
           return null;
       }
       
-      const header = 'Voucher code\n';
+      const header = 'Voucher-code\n'; 
       const allVouchers = campaign.vouchers.map(v => v.code).join('\n');
       return header + allVouchers;
   },
