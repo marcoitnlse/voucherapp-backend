@@ -27,6 +27,7 @@ Clone the repository and navigate into the project directory. Then, install the 
 ```bash
 npm install
 npm run dev
+```
 
 The server will start and be available at http://localhost:4000
 
@@ -37,7 +38,7 @@ Unit test (service.test.ts) has been implemented for the service layer. Navigate
 
 ```bash
 npm test
-
+```
 
 ## Run the performance test
 
@@ -46,18 +47,19 @@ Permormance test (performance_test.bash) is included to test if 100000 vouchers 
 ```bash
 chmod u+x performance_test.bash
 ./performance_test.bash
+```
 
 ---
 ## API endpoints
 
-| Method | Path                                         | Description                                    |
-|--------|----------------------------------------------|------------------------------------------------|
-| `GET`  | `/`                                          | Health check endpoint.                         |
-| `GET`  | `/api/campaigns`                             | Get a list of all campaigns.                   |
-| `GET`  | `/api/campaigns?prefix=<prefix>`             | Get a single campaign by its unique prefix.    |
-| `POST` | `/api/campaigns`                             | Create a new campaign.                         |
+| Method  | Path                                         | Description                                    |
+|---------|----------------------------------------------|------------------------------------------------|
+| `GET`   | `/`                                          | Health check endpoint.                         |
+| `GET`   | `/api/campaigns`                             | Get a list of all campaigns.                   |
+| `GET`   | `/api/campaigns?prefix=<prefix>`             | Get a single campaign by its unique prefix.    |
+| `POST`  | `/api/campaigns`                             | Create a new campaign.                         |
 | `DELETE`| `/api/campaigns/:id`                         | Delete a campaign by its ID.                   |
-| `GET`  | `/api/campaigns/:id/vouchers`                | Get a list of vouchers for a specific campaign.|
-| `POST` | `/api/campaigns/:id/vouchers`                | Generate a batch of vouchers for a campaign.   |
-| `GET`  | `/api/campaigns/:id/vouchers/download`       | Download a campaign's vouchers as a CSV by ID. |
-| `GET`  | `/api/vouchers/download?prefix=<prefix>`     | Download a campaign's vouchers as a CSV by prefix. |
+| `GET`   | `/api/campaigns/:id/vouchers`                | Get a list of vouchers for a specific campaign.|
+| `POST`  | `/api/campaigns/:id/vouchers`                | Generate a batch of vouchers for a campaign.   |
+| `GET`   | `/api/campaigns/:id/vouchers/download`       | Download a campaign's vouchers as a CSV by ID. |
+| `GET`   | `/api/vouchers/download?prefix=<prefix>`     | Download a campaign's vouchers as a CSV by prefix. |
